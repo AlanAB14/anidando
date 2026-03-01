@@ -1,1 +1,257 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Variables globales ===== */
+:root {
+  --verde-principal: #4caf7d;
+  --verde-oscuro: #2d7a55;
+  --verde-claro: #e8f5ee;
+  --amarillo: #ffd54f;
+  --rosa: #f48fb1;
+  --celeste: #81d4fa;
+  --naranja: #ffb74d;
+  --sidebar-width: 260px;
+  --font-main: 'Nunito', sans-serif;
+  --font-display: 'Pacifico', cursive;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: #f0f7f4;
+  color: #2c3e35;
+  min-height: 100vh;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--verde-principal); border-radius: 3px; }
+
+/* ===== PrimeNG v19 overrides ===== */
+
+/* Buttons */
+.p-button {
+  font-family: var(--font-main) !important;
+  font-weight: 700 !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* DataTable */
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--verde-claro) !important;
+  color: var(--verde-oscuro) !important;
+  font-weight: 800 !important;
+  font-family: var(--font-main) !important;
+  border-color: #d4ead9 !important;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover > td {
+  background: #f0faf5 !important;
+}
+
+/* Dialog */
+.p-dialog .p-dialog-header {
+  background: var(--verde-principal) !important;
+  color: white !important;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  font-family: var(--font-main) !important;
+  font-weight: 800 !important;
+  padding: 1.2rem 1.5rem !important;
+}
+
+.p-dialog .p-dialog-header .p-dialog-header-icon {
+  color: white !important;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 1.5rem !important;
+}
+
+.p-dialog .p-dialog-footer {
+  padding: 0.75rem 1.5rem 1.25rem !important;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Tag */
+.p-tag {
+  border-radius: 20px !important;
+  font-family: var(--font-main) !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  padding: 0.2rem 0.7rem !important;
+}
+
+/* Inputs */
+.p-inputtext {
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-main) !important;
+  border-color: #d0e8d9 !important;
+  &:focus { border-color: var(--verde-principal) !important; box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.15) !important; }
+}
+
+/* Select/Dropdown */
+.p-select {
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-main) !important;
+  border-color: #d0e8d9 !important;
+}
+
+/* Toast */
+.p-toast .p-toast-message {
+  border-radius: 12px !important;
+  font-family: var(--font-main) !important;
+}
+
+/* Paginator */
+.p-paginator {
+  font-family: var(--font-main) !important;
+  font-weight: 600 !important;
+}
+
+/* DatePicker */
+.p-datepicker {
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-main) !important;
+  border-color: #d0e8d9 !important;
+}
+
+/* InputNumber */
+.p-inputnumber .p-inputtext {
+  border-radius: var(--radius-sm) !important;
+}
+
+/* ===== Layout utilities ===== */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--verde-oscuro);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    i { color: var(--verde-principal); font-size: 1.5rem; }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: box-shadow 0.2s;
+
+  &:hover { box-shadow: var(--shadow-hover); }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: #999;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  padding: 0.25rem 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  input, p-select, p-datepicker, p-inputnumber {
+    width: 100%;
+  }
+}
+
+.full-width { grid-column: 1 / -1; }
+
+.filtro-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  background: white;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+
+  label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #666;
+  }
+}
+
+.mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--verde-principal);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
